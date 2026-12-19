@@ -17,7 +17,7 @@ app.get("/", (req, res) => {
 const PORT = 5000;
 
 mongoose
-  .connect("mongodb+srv://zaynab:1234@cluster0.ym8j7h.mongodb.net/feedbackDB?retryWrites=true&w=majority&appName=Cluster0")
+  .connect("process.env.MONGODB_URI")
   .then(() => {
     console.log("MongoDB connected");
     app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
